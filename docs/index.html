@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pokémon: Protocol Zero — Coming Soon | 1World Studios</title>
+<meta name="description" content="Official public documentation portal for Pokémon: Protocol Zero by 1World Studios — Coming Soon." />
+<link rel="icon" type="image/png" href="assets/logo.png" />
+<style>
+  /* Exact Pokémon: Protocol Zero Team Logo Palette */
+  :root {
+    --bg: #050709;
+    --glass: rgba(12, 16, 19, 0.80);
+    --steel-hi: #a4afb0;
+    --steel-lo: #70777a;
+    --cyan-glow: #61f3f2;
+    --cyan-bright: #0fd7e2;
+    --cyan-mid: #25a7b4;
+    --cyan-deep: #139cae;
+    --cyan-soft: rgba(97, 243, 242, 0.12);
+    --border: rgba(164, 175, 176, 0.20);
+    --border-cyan: rgba(97, 243, 242, 0.42);
+    --text: #f4fafa;
+    --text-soft: #a4afb0;
+    --text-muted: #70777a;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; min-height: 100%; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(880px 520px at 50% 18%, rgba(19, 156, 174, 0.22), transparent 64%),
+      radial-gradient(760px 480px at 18% 85%, rgba(97, 243, 242, 0.10), transparent 62%),
+      radial-gradient(760px 480px at 84% 82%, rgba(112, 119, 122, 0.14), transparent 62%),
+      linear-gradient(rgba(97, 243, 242, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(97, 243, 242, 0.03) 1px, transparent 1px),
+      var(--bg);
+    background-size: auto, auto, auto, 44px 44px, 44px 44px, auto;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px 22px 40px;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 18px;
+    background: rgba(8, 11, 13, 0.86);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-weight: 750;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .brand-logo {
+    width: 34px;
+    height: 34px;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 8px rgba(97, 243, 242, 0.35));
+  }
+  .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border-radius: 11px;
+    font-size: 13.5px;
+    font-weight: 650;
+    border: 1px solid var(--border);
+    background: rgba(164, 175, 176, 0.07);
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  }
+  .btn:hover {
+    background: rgba(164, 175, 176, 0.14);
+    border-color: rgba(164, 175, 176, 0.42);
+    transform: translateY(-1px);
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--cyan-glow), var(--cyan-mid));
+    color: #03090b;
+    border-color: rgba(255, 255, 255, 0.32);
+    box-shadow: 0 8px 26px rgba(15, 215, 226, 0.28);
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #86f8f7, var(--cyan-bright));
+    border-color: rgba(255, 255, 255, 0.55);
+    box-shadow: 0 10px 30px rgba(97, 243, 242, 0.38);
+  }
+
+  .center-stage {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: 36px 0;
+  }
+
+  .hero-card {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 720px;
+    text-align: center;
+    padding: 52px 36px 50px;
+    background:
+      linear-gradient(180deg, rgba(164, 175, 176, 0.07), rgba(0, 0, 0, 0.18)),
+      var(--glass);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(164, 175, 176, 0.18);
+  }
+  .hero-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--steel-lo), var(--cyan-glow), var(--cyan-deep), var(--steel-lo), transparent);
+  }
+
+  .emblem-wrap {
+    display: inline-grid;
+    place-items: center;
+    width: 132px;
+    height: 132px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(15, 215, 226, 0.22) 0%, rgba(0, 0, 0, 0.55) 68%, transparent 100%);
+  }
+  .emblem-wrap img {
+    width: 118px;
+    height: 118px;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 18px rgba(97, 243, 242, 0.42));
+  }
+
+  .eyebrow {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cyan-glow);
+    background: var(--cyan-soft);
+    border: 1px solid var(--border-cyan);
+    margin-bottom: 16px;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(30px, 5.2vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+  }
+  .coming-soon {
+    margin: 0 0 20px;
+    font-size: clamp(24px, 3.8vw, 38px);
+    font-weight: 850;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, var(--steel-hi) 0%, var(--cyan-glow) 50%, var(--cyan-mid) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  p {
+    margin: 0 auto 28px;
+    max-width: 520px;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--text-soft);
+  }
+  .actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .footer a { color: var(--steel-hi); text-decoration: none; }
+  .footer a:hover { color: var(--cyan-glow); text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="https://1world-studios.github.io/">
+      <img class="brand-logo" src="assets/logo.png" alt="Protocol Zero Emblem" />
+      <span>Pokémon: Protocol Zero</span>
+    </a>
+    <nav class="nav-links">
+      <a class="btn" href="https://1world-studios.github.io/">&larr; 1World Studios</a>
+      <a class="btn btn-primary" href="https://discord.gg/CU5RArze6k" target="_blank" rel="noopener">Join Discord</a>
+    </nav>
+  </header>
+
+  <main class="center-stage">
+    <section class="hero-card">
+      <div class="emblem-wrap">
+        <img src="assets/logo.png" alt="Pokémon: Protocol Zero Team Emblem" />
+      </div>
+      <div><span class="eyebrow">1World Studios &middot; RMXP / Pokémon Essentials</span></div>
+      <h1>Pokémon: Protocol Zero</h1>
+      <div class="coming-soon">Coming Soon</div>
+      <p>
+        Public documentation, project info, and development showcases are currently being prepared.
+        Join the official Discord to follow progress in the meantime.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://discord.gg/CU5RArze6k" target="_blank" rel="noopener">Join Official Discord</a>
+        <a class="btn" href="https://1world-studios.github.io/">Back to 1World Studios</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="https://1world-studios.github.io/">1World Studios</a> &middot;
+    <a href="https://github.com/1World-Studios/Pokemon-Protocol-Zero" target="_blank" rel="noopener">GitHub Repository</a>
+  </footer>
+</div>
+</body>
+</html>
