@@ -86,23 +86,6 @@
     border-color: var(--border-cyan);
     color: var(--cyan-glow);
   }
-  @media (max-width: 760px) {
-    .wrap { padding: 14px 14px 36px; }
-    .topbar { padding: 10px 14px; }
-    .nav-toggle { display: inline-flex; }
-    .nav-links {
-      display: none;
-      width: 100%;
-      flex-direction: column;
-      align-items: stretch;
-      padding-top: 10px;
-      margin-top: 4px;
-      border-top: 1px solid rgba(164, 175, 176, 0.14);
-    }
-    .topbar.nav-open .nav-links { display: flex; }
-    .nav-links .btn { width: 100%; justify-content: flex-start; }
-    .hero-card { padding: 34px 20px 32px; }
-  }
   .brand {
     display: flex;
     align-items: center;
@@ -250,6 +233,24 @@
   }
   .footer a { color: var(--steel-hi); text-decoration: none; }
   .footer a:hover { color: var(--cyan-glow); text-decoration: underline; }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 14px 14px 36px; }
+    .topbar { padding: 10px 14px; }
+    .nav-toggle { display: inline-flex; }
+    .nav-links {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      padding-top: 10px;
+      margin-top: 4px;
+      border-top: 1px solid rgba(164, 175, 176, 0.14);
+    }
+    .topbar.nav-open .nav-links { display: flex; }
+    .nav-links .btn { width: 100%; justify-content: flex-start; }
+    .hero-card { padding: 34px 20px 32px; }
+  }
 </style>
 </head>
 <body>
