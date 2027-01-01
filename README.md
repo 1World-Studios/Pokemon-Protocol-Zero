@@ -4,7 +4,7 @@ Official public documentation repository and project portal for **Pokémon: Prot
 
 - **Project Site:** https://1world-studios.github.io/Pokemon-Protocol-Zero/
 - **1World Studios Home:** https://1world-studios.github.io/
-- **Official Discord:** https://discord.gg/CU5RArze6k
+- **Official Discord:** https://discord.gg/xeGBJzX25W
 
 ---
 
