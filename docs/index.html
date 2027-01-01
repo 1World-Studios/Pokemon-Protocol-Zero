@@ -55,6 +55,7 @@
   }
 
   .topbar {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -66,6 +67,41 @@
     -webkit-backdrop-filter: blur(18px);
     border: 1px solid var(--border);
     border-radius: 16px;
+  }
+  .nav-toggle {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(164, 175, 176, 0.08);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-active {
+    background: var(--cyan-soft);
+    border-color: var(--border-cyan);
+    color: var(--cyan-glow);
+  }
+  @media (max-width: 760px) {
+    .wrap { padding: 14px 14px 36px; }
+    .topbar { padding: 10px 14px; }
+    .nav-toggle { display: inline-flex; }
+    .nav-links {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      padding-top: 10px;
+      margin-top: 4px;
+      border-top: 1px solid rgba(164, 175, 176, 0.14);
+    }
+    .topbar.nav-open .nav-links { display: flex; }
+    .nav-links .btn { width: 100%; justify-content: flex-start; }
+    .hero-card { padding: 34px 20px 32px; }
   }
   .brand {
     display: flex;
@@ -218,14 +254,18 @@
 </head>
 <body>
 <div class="wrap">
-  <header class="topbar">
+  <header class="topbar" id="global-topbar">
     <a class="brand" href="https://1world-studios.github.io/">
       <img class="brand-logo" src="assets/logo.png" alt="Protocol Zero Emblem" />
       <span>Pokémon: Protocol Zero</span>
     </a>
-    <nav class="nav-links">
-      <a class="btn" href="https://1world-studios.github.io/">&larr; 1World Studios</a>
-      <a class="btn btn-primary" href="https://discord.gg/CU5RArze6k" target="_blank" rel="noopener">Join Discord</a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="global-nav">&#9776; Menu</button>
+    <nav class="nav-links" id="global-nav">
+      <a class="btn" href="https://1world-studios.github.io/">Studio Home</a>
+      <a class="btn" href="https://1world-studios.github.io/mods/">Mod Suite</a>
+      <a class="btn" href="https://1world-studios.github.io/1World-Dashboard-DLC/">Theme Hub</a>
+      <a class="btn btn-active" href="https://1world-studios.github.io/Pokemon-Protocol-Zero/">Protocol Zero</a>
+      <a class="btn" href="https://github.com/1World-Studios" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </header>
 
@@ -253,5 +293,18 @@
     <a href="https://github.com/1World-Studios/Pokemon-Protocol-Zero" target="_blank" rel="noopener">GitHub Repository</a>
   </footer>
 </div>
+<script>
+(() => {
+  const tb = document.getElementById("global-topbar");
+  const nt = document.getElementById("nav-toggle");
+  if (tb && nt) {
+    nt.addEventListener("click", () => {
+      const open = tb.classList.toggle("nav-open");
+      nt.setAttribute("aria-expanded", String(open));
+      nt.innerHTML = open ? "&#10005; Close" : "&#9776; Menu";
+    });
+  }
+})();
+</script>
 </body>
 </html>
